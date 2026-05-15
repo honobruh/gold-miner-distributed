@@ -87,7 +87,8 @@ class GameServer:
             
             if random.random() < 0.1:
                 print("Simulated packet loss")
-                self.socket.send_string(json.dumps(self.get_Stat()))
+                self.socket.send_string(json.dumps(self.get_state()))
+                continue
 
             if message["type"] == "join":
                 self.register_player(message["player_id"], message["symbol"])
