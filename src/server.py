@@ -81,6 +81,13 @@ class GameServer:
         while True:
             message = json.loads(self.socket.recv_string())
             print("Received:", message)
+            
+            #simulate lag
+            time.sleep(random.uniform(0.1, 0.5))
+            
+            if random.random() < 0.1:
+                print("Simulated packet loss")
+                self.socket.send_string(json.dumps(self.get_Stat()))
 
             if message["type"] == "join":
                 self.register_player(message["player_id"], message["symbol"])
